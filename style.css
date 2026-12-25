@@ -166,3 +166,11 @@
 @media(max-width:960px){.part-switch{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:750px){.part-switch{grid-template-columns:1fr}}
 @media(max-width:520px){.topright{gap:8px}.topright .offline-chip{display:none}.theme-toggle{padding:9px 12px}.part-card{min-height:175px}}
+
+/* Simple back navigation in the original header; no floating All Courses link. */
+.top-left{display:flex;align-items:center;gap:16px;min-width:0}
+.site-back{flex:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:12px;background:var(--surface2);color:var(--text);font:700 12px 'DM Sans',system-ui,sans-serif;padding:10px 13px;cursor:pointer;white-space:nowrap;transition:border-color .2s,transform .2s}
+.site-back[hidden]{display:none!important}
+.site-back:hover{border-color:var(--accent);transform:translateX(-2px)}
+@media(max-width:600px){.top-left{gap:9px}.site-back{padding:8px 10px;font-size:11px}.topbar .brand{font-size:16px}.topbar .brand-icon{height:37px;width:37px;font-size:23px}.topbar .brand small{font-size:8px;letter-spacing:1px}.topbar .top-chip{display:none}}
+@media(max-width:390px){.site-back{padding:7px 9px}.topbar .brand{font-size:14px}.topbar .brand-icon{height:32px;width:32px;font-size:19px}.topbar .theme-toggle{padding:8px 9px}.topbar .theme-label{display:none}}

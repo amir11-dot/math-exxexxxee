@@ -44,6 +44,55 @@ let reviewFilter = 'all';
 let timerContext = null;
 let selectedPart = 'F';
 
+// Each in-site screen and question page gets a browser history entry.
+// Saved answers and the original exam data remain in localStorage.
+const NAV_MARKER = 'normal-one-math3-navigation-v1';
+function navSnapshot() {
+  return {site:NAV_MARKER, view, selectedPart, exam:currentExam,
+    atIndex, reviewFilter};
+}
+function updateBackButton() {
+  const button=$('#siteBack');
+  if(button) button.hidden=!(history.state?.site===NAV_MARKER && history.state.depth>0);
+}
+function saveRoute(replace=false) {
+  const old=history.state;
+  const depth=old?.site===NAV_MARKER ? old.depth || 0 : 0;
+  const state={...navSnapshot(),depth:replace?depth:depth+1};
+  // Same URL keeps GitHub Pages, offline use and previously shared URLs working.
+  if(replace) history.replaceState(state,''); else history.pushState(state,'');
+  updateBackButton();
+}
+function goHome() { home(); saveRoute(); }
+function goBack() {
+  if(history.state?.site===NAV_MARKER && history.state.depth>0) history.back();
+  else if(view!=='home') { home(); saveRoute(true); }
+}
+function restoreRoute(state) {
+  $('#confirmOverlay').classList.add('hide');
+  closeTimerSettings();
+  clearInterval(timerInterval);
+  selectedPart=PARTS.some(p=>p.id===state.selectedPart)?state.selectedPart:'F';
+  reviewFilter=['all','correct','wrong','empty'].includes(state.reviewFilter)?state.reviewFilter:'all';
+  const e=EXAMS.find(ex=>ex.id===state.exam);
+  if(!e || (state.view!=='exam' && state.view!=='results')) {
+    home(); updateBackButton(); return;
+  }
+  const saved=read(e.id);
+  if(!saved) { home(); updateBackButton(); return; }
+  if(saved.submitted && state.view==='exam') {
+    // A submitted attempt cannot be reopened for editing.
+    home(); updateBackButton(); return;
+  }
+  currentExam=e.id;
+  attempt=saved;
+  atIndex=Number.isInteger(state.atIndex)?Math.max(0,Math.min(state.atIndex,saved.order.length-1)):0;
+  if(!attempt.pageSize) attempt.pageSize=initialPageSize(attempt.order.length);
+  if(saved.submitted) renderResult();
+  else enterExam(false);
+  updateBackButton();
+}
+
 function esc(s) { return String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'); }
 function setMath(el, str) { el.textContent = str; }
 function math() { if (window.MathJax?.typesetPromise) MathJax.typesetPromise([root]).catch(console.warn); }
@@ -93,8 +142,8 @@ function home() {
   <div class="section-title"><div><div class="eyebrow part-selected-label">${part.id==='F'?'ORIGINAL PDF ARCHIVE':'PART '+part.number}</div><h2>${esc(part.label)} · ${part.id==='F'?'Original PDF exams':'Exam papers'}</h2></div><span>${byPart[part.id]} questions total · ${papers.length} papers</span></div>
   <div class="exam-grid">${papers.map(ex=>{const n=examQ(ex.id).length,saved=read(ex.id);return `<article class="exam-card ${ex.theme==='purple'?'purple':''}"><div class="exam-upper"><div class="exam-symbol">${ex.symbol}</div><div class="pill ${ex.theme==='purple'?'purple':''}">${esc(ex.tag)}</div></div><h3>${esc(ex.name.replace(' · '+(part.id==='F'?'All Questions':part.short),''))}</h3><p class="exam-desc">${esc(ex.desc)}</p><div class="card-bottom"><div class="metrics"><span><b>${n}</b> ${part.id==='F'?'digital questions':esc(part.short)+' questions'}</span><span><b>Custom</b> timer</span></div><button class="btn primary" data-start="${ex.id}">${saved?.submitted?'View results →':isActive(saved)?'Resume →':'Set up exam →'}</button></div></article>`}).join('')}</div>
   <div class="info-grid"><div class="info-card"><h3>Flexible exam practice</h3><p>Choose either subject on its own, or take all available questions from any PDF. Set a custom timer or no time limit, select questions per page, copy questions, and review your score after submitting.</p></div><div class="info-card"><h3>Every PDF as a separate exam</h3><p>${Q.length} digital question entries from all ${BASE_EXAMS.length} PDF files: ${byPart.D} Differential and ${byPart.S} Several entries, including repeated mathematical problems that appear in different models. Answer explanations are shown after submission.</p></div></div>`;
-  attach('[data-part]',e=>{selectedPart=e.currentTarget.dataset.part;home();});
-  attach('[data-start]',e=>{const id=e.currentTarget.dataset.start,saved=read(id);if(saved?.submitted){attempt=saved;currentExam=id;selectedPart=EXAMS.find(ex=>ex.id===id)?.partId||selectedPart;renderResult();}else if(isActive(saved))resume(id,saved);else openTimerSettings(id,'new');});
+  attach('[data-part]',e=>{if(selectedPart!==e.currentTarget.dataset.part){selectedPart=e.currentTarget.dataset.part;home();saveRoute();}});
+  attach('[data-start]',e=>{const id=e.currentTarget.dataset.start,saved=read(id);if(saved?.submitted){attempt=saved;currentExam=id;selectedPart=EXAMS.find(ex=>ex.id===id)?.partId||selectedPart;renderResult();saveRoute();}else if(isActive(saved))resume(id,saved);else openTimerSettings(id,'new');});
 }
 
 // New attempts start with a configurable timer, and existing attempts retain their deadline.
@@ -110,8 +159,10 @@ function resume(exam,saved) {
   if(!attempt.pageSize) attempt.pageSize=initialPageSize(attempt.order.length);
   enterExam();
 }
-function enterExam() {
-  view='exam'; renderExam(); tickTimer(); timerInterval=setInterval(tickTimer,500);
+function enterExam(recordRoute=true) {
+  view='exam'; renderExam(); tickTimer();
+  if(view==='exam') timerInterval=setInterval(tickTimer,500);
+  if(recordRoute) saveRoute();
 }
 function tickTimer() {
   if(!attempt || view!=='exam') return;
@@ -236,14 +287,14 @@ function renderExam() {
     <div class="question-toolbar"><div class="page-size-group"><label for="perPage">Questions per page</label><input id="perPage" type="number" min="1" max="${p.questions.length}" step="1" value="${p.size}" inputmode="numeric" aria-label="Questions per page"><button class="btn outline" id="showAll" type="button">Show all</button></div><span class="toolbar-note">Choose any number from 1 to ${p.questions.length}.</span></div>
     <div class="exam-layout"><div class="questions-area">${pagerHTML(p,'top')}<div id="questionStack" class="question-stack"></div>${pagerHTML(p,'bottom')}</div><aside class="palette"><h3>Question navigator</h3><p>Jump to any question or page</p><div class="palette-grid">${p.questions.map((q,i)=>`<button data-nav="${i}" title="Question ${i+1}" class="palette-num ${getMarked(q)!==null?'answered':''} ${i>=p.first&&i<p.last?'in-page':''} ${i===atIndex?'active':''}">${i+1}</button>`).join('')}</div><div class="legend"><span><b class="l-green"></b> Answered</span><span><b></b> Empty</span><span><b class="l-violet"></b> Current page</span></div><button id="submitExam" class="btn primary submit-btn">Submit exam →</button><p class="tip">Selections are saved locally. Countdown continues if you leave the tab. A no-limit practice session stays open until you submit.</p></aside></div>`;
   const stack=$('#questionStack');for(let i=p.first;i<p.last;i++) stack.append(buildQuestion(p.questions[i],i));
-  $('#backHome').onclick=()=>showDialog('Leave the exam?','Your answers are saved. If a timer is active, it continues running while you are away.',home,'Leave exam');
+  $('#backHome').onclick=()=>showDialog('Leave the exam?','Your answers are saved. If a timer is active, it continues running while you are away.',goHome,'Leave exam');
   $('#editTimer').onclick=()=>openTimerSettings(currentExam,'adjust');
   $('#submitExam').onclick=askSubmit;
-  $('#perPage').onchange=e=>{const raw=Number(e.currentTarget.value); if(!Number.isFinite(raw)){e.currentTarget.value=p.size;return;} const size=Math.max(1,Math.min(p.questions.length,Math.floor(raw)));attempt.pageSize=size;atIndex=Math.floor(atIndex/size)*size;localStorage.setItem(PAGE_KEY,String(size));store();renderExam();};
-  $('#showAll').onclick=()=>{attempt.pageSize=p.questions.length;atIndex=0;localStorage.setItem(PAGE_KEY,String(p.questions.length));store();renderExam();};
-  attach('[data-prev-page]',()=>{if(p.page>0){atIndex=(p.page-1)*p.size;renderExam();window.scrollTo({top:0,behavior:'instant'});}});
-  attach('[data-next-page]',()=>{if(p.page<p.totalPages-1){atIndex=(p.page+1)*p.size;renderExam();window.scrollTo({top:0,behavior:'instant'});}else askSubmit();});
-  attach('[data-nav]',e=>{atIndex=Number(e.currentTarget.dataset.nav);renderExam();const node=document.getElementById('question-'+atIndex);node?.scrollIntoView({behavior:'smooth',block:'center'});});
+  $('#perPage').onchange=e=>{const raw=Number(e.currentTarget.value); if(!Number.isFinite(raw)){e.currentTarget.value=p.size;return;} const size=Math.max(1,Math.min(p.questions.length,Math.floor(raw)));attempt.pageSize=size;atIndex=Math.floor(atIndex/size)*size;localStorage.setItem(PAGE_KEY,String(size));store();renderExam();saveRoute(true);};
+  $('#showAll').onclick=()=>{attempt.pageSize=p.questions.length;atIndex=0;localStorage.setItem(PAGE_KEY,String(p.questions.length));store();renderExam();saveRoute(true);};
+  attach('[data-prev-page]',()=>{if(p.page>0){atIndex=(p.page-1)*p.size;renderExam();saveRoute();window.scrollTo({top:0,behavior:'instant'});}});
+  attach('[data-next-page]',()=>{if(p.page<p.totalPages-1){atIndex=(p.page+1)*p.size;renderExam();saveRoute();window.scrollTo({top:0,behavior:'instant'});}else askSubmit();});
+  attach('[data-nav]',e=>{atIndex=Number(e.currentTarget.dataset.nav);renderExam();saveRoute();const node=document.getElementById('question-'+atIndex);node?.scrollIntoView({behavior:'smooth',block:'center'});});
   math();tickTimer();
 }
 
@@ -259,7 +310,7 @@ function askSubmit() {
 }
 function submit(auto) {
   if(!attempt || attempt.submitted) return;
-  attempt.submitted={at:Date.now(),auto:!!auto};store();clearInterval(timerInterval);renderResult();
+  attempt.submitted={at:Date.now(),auto:!!auto};store();clearInterval(timerInterval);renderResult();saveRoute();
 }
 function renderResult() {
   if(!attempt) return;view='results';clearInterval(timerInterval);
@@ -267,9 +318,9 @@ function renderResult() {
   const correct=qs.filter(q=>getMarked(q)===q.answer).length,blank=qs.filter(q=>getMarked(q)===null).length,wrong=total-correct-blank,pct=Math.round(correct/total*100);
   const e=EXAMS.find(x=>x.id===attempt.exam),elapsed=Math.max(0,attempt.submitted.at-attempt.createdAt);
   root.innerHTML=`<div class="exam-banner"><div class="crumb"><button id="backHome">← Dashboard</button> / Exam results</div><span class="small-tag">Completed in ${fmtTime(elapsed)}</span></div><div class="eyebrow">YOUR ${e.partId==='D'?'DIFFERENTIAL':e.partId==='S'?'SEVERAL':'ORIGINAL-PDF'} EXAM REPORT</div><div class="score-hero"><div class="score-ring" style="--p:${pct}%"><div class="score-number">${pct}%<small>FINAL SCORE</small></div></div><div class="result-info"><h1>${esc(e.name)}</h1><p>${attempt.submitted.auto?'Time expired — the exam was submitted automatically.':'You submitted your exam.'} The grading key is separate from handwritten answer markings in the original files.</p><div class="stat-row"><div class="stat good"><b>${correct}</b>Correct</div><div class="stat bad"><b>${wrong}</b>Wrong</div><div class="stat"><b>${blank}</b>Unanswered</div><div class="stat"><b>${total}</b>Total</div></div></div></div><div class="result-actions"><button class="btn secondary" id="backDash">← Dashboard</button><button class="btn primary" id="tryAgain">Start fresh attempt ↻</button></div><div class="section-title"><h2>Answer review</h2><span>Every answer includes its reasoning</span></div><div class="filterrow">${[['all','All'],['correct','Correct'],['wrong','Wrong'],['empty','Unanswered']].map(([v,label])=>`<button class="filter ${reviewFilter===v?'active':''}" data-filter="${v}">${label}</button>`).join('')}</div><div id="reviewGrid" class="review-grid"></div>`;
-  $('#backHome').onclick=$('#backDash').onclick=home;
+  $('#backHome').onclick=$('#backDash').onclick=goHome;
   $('#tryAgain').onclick=()=>showDialog('Start a new attempt?','Your previous result for this paper will be replaced, and you can set a new timer.',()=>openTimerSettings(currentExam,'new'),'Choose timer');
-  attach('[data-filter]',ev=>{reviewFilter=ev.currentTarget.dataset.filter;renderResult();});
+  attach('[data-filter]',ev=>{reviewFilter=ev.currentTarget.dataset.filter;renderResult();saveRoute(true);});
   const holder=$('#reviewGrid');
   qs.forEach((q,i)=>{
     const ans=getMarked(q),status=ans===null?'empty':ans===q.answer?'correct':'wrong';if(reviewFilter!=='all'&&status!==reviewFilter)return;
@@ -291,12 +342,15 @@ $('#timerCancel').onclick=closeTimerSettings;
 $('#timerConfirm').onclick=saveTimerSettings;
 $('#timerOverlay').addEventListener('click',e=>{if(e.target===$('#timerOverlay')) closeTimerSettings();});
 window.addEventListener('beforeunload',store);
-$('#brand').onclick=e=>{e.preventDefault();if(view==='exam')showDialog('Leave the exam?','Your answers are saved. An active timer will continue running.',home,'Leave exam');else home();};
+$('#brand').onclick=e=>{e.preventDefault();if(view==='exam')showDialog('Leave the exam?','Your answers are saved. An active timer will continue running.',goHome,'Leave exam');else goHome();};
+$('#siteBack').onclick=goBack;
+window.addEventListener('popstate',e=>{if(e.state?.site===NAV_MARKER) restoreRoute(e.state);});
 function init() {
   applyTheme(document.documentElement.dataset.theme);
   $('#themeToggle').addEventListener('click',toggleTheme);
   EXAMS.forEach(ex=>{const x=read(ex.id);if(isExpired(x)){x.submitted={at:x.deadline,auto:true};localStorage.setItem(ATTEMPT_KEY+ex.id,JSON.stringify(x));}});
-  home();
+  if(history.state?.site===NAV_MARKER) restoreRoute(history.state);
+  else { home(); saveRoute(true); }
 }
 init();
 })();

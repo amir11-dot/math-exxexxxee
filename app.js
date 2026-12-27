@@ -36,7 +36,27 @@ const BASE_EXAMS = [
   ,{id:'THERMO26',name:'Thermo&Fluid Final 2026.pdf',tag:'THERMO & FLUIDS / 2026 / MODEL 2',symbol:'26',desc:'47 typed MCQs from the gas-mixture, steam, piston-cylinder, Rankine and Fluid Mechanics sections.',theme:'purple'}
   ,{id:'MAT2024',name:'Final 2024 solution model (matrials) (1).pdf',tag:'ELECTRICAL MATERIALS / 2024 / MODEL ANSWERS',symbol:'24',desc:'60 original 2024 questions with independently digitized choices, corrected formula formatting and model answers.',theme:'lime'}
   ,{id:'MAT2025',name:'Final 2025 .pdf',tag:'ELECTRICAL MATERIALS / 2025 / ANSWER KEY',symbol:'25',desc:'75 typed questions from the original 2025 final; source answer key and solved duplicate consulted.',theme:'purple'}
-  ,{id:'MAT2026',name:'Final 2026.pdf',tag:'ELECTRICAL MATERIALS / 2026 / MODEL 1',symbol:'26',desc:'75 digitally reconstructed questions from the January 2026 scan. Values and answer keys checked against earlier model papers.',theme:'lime'}
+  ,{id:'MAT2026',name:'Final 2026.pdf',tag:'ELECTRICAL MATERIALS / 2026 / MODEL 1',symbol:'26',desc:'75 digitally reconstructed questions from the January 2026 scan. Values and answer keys checked against earlier model papers.',theme:'lime'},
+  {"id":"ELX_ECE11R","name":"Final ECE 2011 تخلفات.pdf","tag":"ELECTRONICS / 2011 / ECE / RETAKE","symbol":"11","desc":"ECE / RETAKE · 21 digital four-option MCQs. Calculations and diagrams recreated; answers checked against supplied worked models where available.","theme":"lime"},
+  {"id":"ELX_ECE13","name":"Final ECE 2013.pdf","tag":"ELECTRONICS / 2013 / ECE / BASIC ELECTRONICS","symbol":"13","desc":"ECE / BASIC ELECTRONICS · 17 digital four-option MCQs. Calculations and diagrams recreated; answers checked against supplied worked models where available.","theme":"purple"},
+  {"id":"ELX_ECE23","name":"Final ECE 2023.pdf","tag":"ELECTRONICS / 2023 / ECE / MODEL 3","symbol":"23","desc":"ECE / MODEL 3 · 28 digital four-option MCQs. Calculations and diagrams recreated; answers checked against supplied worked models where available.","theme":"lime"},
+  {"id":"ELX_ECE24","name":"Final ECE 2024.pdf","tag":"ELECTRONICS / 2024 / ECE / MODEL 2","symbol":"24","desc":"ECE / MODEL 2 · 33 digital four-option MCQs. Calculations and diagrams recreated; answers checked against supplied worked models where available.","theme":"purple"},
+  {"id":"ELX_ECE25","name":"Final ECE 2025.pdf","tag":"ELECTRONICS / 2025 / ECE / FINAL","symbol":"25","desc":"ECE / FINAL · 22 digital four-option MCQs. Calculations and diagrams recreated; answers checked against supplied worked models where available.","theme":"lime"},
+  {"id":"ELX_ELE20","name":"Final ELE 2020.pdf","tag":"ELECTRONICS / 2020 / ELECTRICAL / FINAL","symbol":"20","desc":"ELECTRICAL / FINAL · 23 digital four-option MCQs. Calculations and diagrams recreated; answers checked against supplied worked models where available.","theme":"purple"},
+  {"id":"ELX_ELE23","name":"Final ELE 2023.pdf","tag":"ELECTRONICS / 2023 / ELECTRICAL / MODEL 1","symbol":"23","desc":"ELECTRICAL / MODEL 1 · 13 digital four-option MCQs. Calculations and diagrams recreated; answers checked against supplied worked models where available.","theme":"lime"},
+  {"id":"ELX_ELE23R","name":"Final ELE 2023 تخلفات.pdf","tag":"ELECTRONICS / 2023 / ELECTRICAL / RETAKE","symbol":"23","desc":"ELECTRICAL / RETAKE · 13 digital four-option MCQs. Calculations and diagrams recreated; answers checked against supplied worked models where available.","theme":"purple"},
+  {"id":"ELX_ELE24","name":"Final 2024 electronics model 1 Answer.pdf","tag":"ELECTRONICS / 2024 / ELECTRICAL / ANSWER MODEL","symbol":"24","desc":"ELECTRICAL / ANSWER MODEL · 45 digital four-option MCQs. Calculations and diagrams recreated; answers checked against supplied worked models where available.","theme":"lime"},
+  {"id":"ELX_ELE26","name":"Final 2026.pdf","tag":"ELECTRONICS / 2026 / ELECTRICAL / FINAL","symbol":"26","desc":"ELECTRICAL / FINAL · 27 digital four-option MCQs. Calculations and diagrams recreated; answers checked against supplied worked models where available.","theme":"purple"},
+  {"id":"ELX_CCE22M1","name":"Final CCE 2022.pdf — Model 1","tag":"ELECTRONICS / 2022 / CCE / MODEL 1","symbol":"22","desc":"CCE / MODEL 1 · 11 digital four-option MCQs. Calculations and diagrams recreated; answers checked against supplied worked models where available.","theme":"lime"},
+  {"id":"ELX_CCE22M2","name":"Final CCE 2022.pdf — Model 2","tag":"ELECTRONICS / 2022 / CCE / MODEL 2","symbol":"22","desc":"CCE / MODEL 2 · 11 digital four-option MCQs. Calculations and diagrams recreated; answers checked against supplied worked models where available.","theme":"purple"},
+  {"id":"ELX_CCE22M3","name":"Final CCE 2022.pdf — Model 3","tag":"ELECTRONICS / 2022 / CCE / MODEL 3","symbol":"22","desc":"CCE / MODEL 3 · 11 digital four-option MCQs. Calculations and diagrams recreated; answers checked against supplied worked models where available.","theme":"lime"},
+  {"id":"ELX_CCE26","name":"final2026 CSE electronics 1.pdf","tag":"ELECTRONICS / 2026 / COMPUTER & CONTROL / GROUP 2","symbol":"26","desc":"COMPUTER & CONTROL / GROUP 2 · 25 digital four-option MCQs. Calculations and diagrams recreated; answers checked against supplied worked models where available.","theme":"purple"},
+  {"id":"ELX_CIE18","name":"Final CIE 2018.pdf","tag":"ELECTRONICS / 2018 / CIE / FINAL","symbol":"18","desc":"CIE / FINAL · 24 digital four-option MCQs. Calculations and diagrams recreated; answers checked against supplied worked models where available.","theme":"lime"},
+  {"id":"ELX_CIE19","name":"Final CIE 2019.pdf","tag":"ELECTRONICS / 2019 / CIE / FINAL","symbol":"19","desc":"CIE / FINAL · 22 digital four-option MCQs. Calculations and diagrams recreated; answers checked against supplied worked models where available.","theme":"purple"},
+  {"id":"ELX_MTE23","name":"Final Programs 2023.pdf","tag":"ELECTRONICS / 2023 / MTE / MODEL 1","symbol":"23","desc":"MTE / MODEL 1 · 13 digital four-option MCQs. Calculations and diagrams recreated; answers checked against supplied worked models where available.","theme":"lime"},
+  {"id":"ELX_MTE24","name":"Final MTE 2024.pdf","tag":"ELECTRONICS / 2024 / MTE / MODEL 1","symbol":"24","desc":"MTE / MODEL 1 · 17 digital four-option MCQs. Calculations and diagrams recreated; answers checked against supplied worked models where available.","theme":"purple"},
+  {"id":"ELX_MTE25","name":"Final MTE 2025.pdf","tag":"ELECTRONICS / 2025 / MTE / FINAL","symbol":"25","desc":"MTE / FINAL · 17 digital four-option MCQs. Calculations and diagrams recreated; answers checked against supplied worked models where available.","theme":"lime"},
+  {"id":"ELX_MTE26","name":"Final MTE 2026.pdf","tag":"ELECTRONICS / 2026 / MTE / FINAL","symbol":"26","desc":"MTE / FINAL · 24 digital four-option MCQs. Calculations and diagrams recreated; answers checked against supplied worked models where available.","theme":"purple"}
 ];
 const PARTS = [
   {id:'D',number:'01',label:'Differential Equations',short:'Differential',part:'Differential Equations & Laplace',summary:'ODEs, solution methods, Laplace transforms and applications.',icon:'∂',theme:'lime'},
@@ -45,7 +65,8 @@ const PARTS = [
   {id:'C',number:'04',label:'Circuits 1',short:'Circuits',part:'Circuits 1',summary:'Circuit analysis, magnetism, phasors, resonance and power.',icon:'⌁',theme:'blue'},
   {id:'T',number:'05',label:'Thermo & Fluids',short:'Thermo',part:'Thermodynamics & Fluid Mechanics',summary:'Energy balances, steam cycles, hydrostatics, momentum and viscous flow.',icon:'♨',theme:'lime'},
   {id:'M',number:'06',label:'Electrical Materials',short:'Materials',part:'Electrical Materials',summary:'Conductors, dielectrics, semiconductors, magnetics and carrier transport.',icon:'⬡',theme:'blue'},
-  {id:'F',number:'07',label:'All Exams',short:'All',part:null,summary:'Every Math 3, Energy Issues, Circuits 1, Thermo & Fluids and Electrical Materials exam.',icon:'Σ',theme:'blue'}
+  {id:'X',number:'07',label:'Electronics',short:'Electronics',part:'Electronics 1',summary:'Semiconductor devices, rectifiers, regulators, BJT/FET bias and amplifiers.',icon:'◉',theme:'purple'},
+  {id:'F',number:'08',label:'All Exams',short:'All',part:null,summary:'Every Math 3, Energy Issues, Circuits 1, Thermo & Fluids, Electrical Materials and Electronics exam.',icon:'Σ',theme:'blue'}
 ];
 // All twelve exam sources have separate attempts. A model may contain the
 // same mathematics as another model while still retaining its own exam entry.
@@ -54,7 +75,7 @@ const EXAMS = BASE_EXAMS.flatMap(paper => PARTS.filter(part =>
 ).map(part => ({...paper,
   id:part.id==='F' ? paper.id : paper.id+'-'+part.id,
   paperId:paper.id,partId:part.id,part:part.part,
-  name:['T','M'].includes(part.id)?paper.name:paper.name+' · '+(part.id==='F'?'All Questions':part.short),desc:paper.desc
+  name:['T','M','X'].includes(part.id)?paper.name:paper.name+' · '+(part.id==='F'?'All Questions':part.short),desc:paper.desc
 })));
 const DEFAULT_DURATION = 3 * 60 * 60 * 1000;
 const ATTEMPT_KEY = 'normalone_exam_v2_'; // Preserve earlier attempts.
@@ -100,7 +121,7 @@ function restoreRoute(state) {
   closeTimerSettings();
   clearInterval(timerInterval);
   selectedPart=['F','D','S'].includes(state.selectedPart)?state.selectedPart:'F';
-  selectedCourse=['dashboard','math3','energy','circuits','thermo','materials'].includes(state.selectedCourse)?state.selectedCourse:'dashboard';
+  selectedCourse=['dashboard','math3','energy','circuits','thermo','materials','electronics'].includes(state.selectedCourse)?state.selectedCourse:'dashboard';
   reviewFilter=['all','correct','wrong','empty'].includes(state.reviewFilter)?state.reviewFilter:'all';
   const e=EXAMS.find(ex=>ex.id===state.exam);
   if(!e || (state.view!=='exam' && state.view!=='results')) {
@@ -163,11 +184,13 @@ const ENERGY_PART = 'Energy Issues & Environment';
 const CIRCUIT_PART = 'Circuits 1';
 const THERMO_PART = 'Thermodynamics & Fluid Mechanics';
 const MATERIALS_PART = 'Electrical Materials';
+const ELECTRONICS_PART = 'Electronics 1';
 const isEnergyExam = id => String(id || '').startsWith('ENERGY');
 const isThermoExam = id => String(id || '').startsWith('THERMO');
 const isMaterialsExam = id => String(id || '').startsWith('MAT');
+const isElectronicsExam = id => String(id || '').startsWith('ELX_');
 const isCircuitExam = id => ['ELE22','BME22','ELE23','ELE24','ELE25','BME25','ELE26','FINAL26'].includes(String(id||''));
-const isMathExam = id => !isEnergyExam(id) && !isCircuitExam(id) && !isThermoExam(id) && !isMaterialsExam(id);
+const isMathExam = id => !isEnergyExam(id) && !isCircuitExam(id) && !isThermoExam(id) && !isMaterialsExam(id) && !isElectronicsExam(id);
 const MATH_FILTERS = [
   {id:'F', label:'All Math 3 exams'},
   {id:'D', label:'Differential Equations'},
@@ -175,17 +198,17 @@ const MATH_FILTERS = [
 ];
 function courseCard(ex, partLabel) {
   const n=examQ(ex.id).length, saved=read(ex.id);
-  const title=ex.name.replace(/ · (All Questions|Differential|Several|Energy)$/,'');
+  const title=ex.name.replace(/ · (All Questions|Differential|Several|Energy|Electronics)$/,'');
   return `<article class="exam-card ${ex.theme==='purple'?'purple':''}"><div class="exam-upper"><div class="exam-symbol">${esc(ex.symbol)}</div><div class="pill ${ex.theme==='purple'?'purple':''}">${esc(ex.tag)}</div></div><h3>${esc(title)}</h3><p class="exam-desc">${esc(ex.desc)}</p><div class="card-bottom"><div class="metrics"><span><b>${n}</b> ${esc(partLabel)} questions</span><span><b>Custom</b> timer</span></div><button class="btn primary" data-start="${esc(ex.id)}">${saved?.submitted?'View results →':isActive(saved)?'Resume →':'Set up exam →'}</button></div></article>`;
 }
 function setSidebarActive(){
-  const active = view==='home'?selectedCourse:(isEnergyExam(EXAMS.find(e=>e.id===currentExam)?.paperId)?'energy':isCircuitExam(EXAMS.find(e=>e.id===currentExam)?.paperId)?'circuits':isThermoExam(EXAMS.find(e=>e.id===currentExam)?.paperId)?'thermo':isMaterialsExam(EXAMS.find(e=>e.id===currentExam)?.paperId)?'materials':'math3');
+  const active = view==='home'?selectedCourse:(isEnergyExam(EXAMS.find(e=>e.id===currentExam)?.paperId)?'energy':isCircuitExam(EXAMS.find(e=>e.id===currentExam)?.paperId)?'circuits':isThermoExam(EXAMS.find(e=>e.id===currentExam)?.paperId)?'thermo':isMaterialsExam(EXAMS.find(e=>e.id===currentExam)?.paperId)?'materials':isElectronicsExam(EXAMS.find(e=>e.id===currentExam)?.paperId)?'electronics':'math3');
   document.querySelectorAll('[data-site-section]').forEach(button=>{
     const match=button.dataset.siteSection===active;
     button.classList.toggle('active',match);
     if(match)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');
   });
-  const label=active==='math3'?'Math 3':active==='energy'?'Energy Issues':active==='circuits'?'Circuits 1':active==='thermo'?'Thermo & Fluids':active==='materials'?'Electrical Materials':'Dashboard';
+  const label=active==='math3'?'Math 3':active==='energy'?'Energy Issues':active==='circuits'?'Circuits 1':active==='thermo'?'Thermo & Fluids':active==='materials'?'Electrical Materials':active==='electronics'?'Electronics':'Dashboard';
   document.title=`${view==='exam'?'Exam · ':view==='results'?'Results · ':''}${label} — Normal One`;
 }
 function toggleSidebar(open){
@@ -194,7 +217,7 @@ function toggleSidebar(open){
   $('#sidebarToggle').setAttribute('aria-expanded',String(value));
 }
 function navigateCourse(course){
-  if(!['dashboard','math3','energy','circuits','thermo','materials'].includes(course))return;
+  if(!['dashboard','math3','energy','circuits','thermo','materials','electronics'].includes(course))return;
   const go=()=>{selectedCourse=course;home();saveRoute();toggleSidebar(false);window.scrollTo({top:0,behavior:'instant'});};
   if(view==='exam' && attempt && !attempt.submitted){
     showDialog('Leave the exam?', 'Your answers are saved. If you started a timer, it will continue running.',go,'Leave exam');
@@ -205,13 +228,14 @@ function navigateCourse(course){
 function home() {
   view='home';clearInterval(timerInterval);currentExam=null;attempt=null;
   if(!['F','D','S'].includes(selectedPart))selectedPart='F';
-  if(!['dashboard','math3','energy','circuits','thermo','materials'].includes(selectedCourse))selectedCourse='dashboard';
-  const mathQuestions=Q.filter(q=>q.part!==ENERGY_PART && q.part!==CIRCUIT_PART && q.part!==THERMO_PART && q.part!==MATERIALS_PART),energyQuestions=Q.filter(q=>q.part===ENERGY_PART),circuitQuestions=Q.filter(q=>q.part===CIRCUIT_PART),thermoQuestions=Q.filter(q=>q.part===THERMO_PART),materialsQuestions=Q.filter(q=>q.part===MATERIALS_PART);
-  const mathSources=BASE_EXAMS.filter(e=>isMathExam(e.id)),energySources=BASE_EXAMS.filter(e=>isEnergyExam(e.id)),circuitSources=BASE_EXAMS.filter(e=>isCircuitExam(e.id)),thermoSources=BASE_EXAMS.filter(e=>isThermoExam(e.id)),materialsSources=BASE_EXAMS.filter(e=>isMaterialsExam(e.id));
+  if(!['dashboard','math3','energy','circuits','thermo','materials','electronics'].includes(selectedCourse))selectedCourse='dashboard';
+  const mathQuestions=Q.filter(q=>q.part!==ENERGY_PART && q.part!==CIRCUIT_PART && q.part!==THERMO_PART && q.part!==MATERIALS_PART && q.part!==ELECTRONICS_PART),energyQuestions=Q.filter(q=>q.part===ENERGY_PART),circuitQuestions=Q.filter(q=>q.part===CIRCUIT_PART),thermoQuestions=Q.filter(q=>q.part===THERMO_PART),materialsQuestions=Q.filter(q=>q.part===MATERIALS_PART),electronicsQuestions=Q.filter(q=>q.part===ELECTRONICS_PART);
+  const mathSources=BASE_EXAMS.filter(e=>isMathExam(e.id)),energySources=BASE_EXAMS.filter(e=>isEnergyExam(e.id)),circuitSources=BASE_EXAMS.filter(e=>isCircuitExam(e.id)),thermoSources=BASE_EXAMS.filter(e=>isThermoExam(e.id)),materialsSources=BASE_EXAMS.filter(e=>isMaterialsExam(e.id)),electronicsSources=BASE_EXAMS.filter(e=>isElectronicsExam(e.id));
   const mathPapers=EXAMS.filter(ex=>ex.partId===selectedPart && isMathExam(ex.paperId));
   const circuitPapers=circuitSources.map(source=>EXAMS.find(ex=>ex.id===source.id+'-C')).filter(Boolean);
   const thermoPapers=thermoSources.map(source=>EXAMS.find(ex=>ex.id===source.id+'-T')).filter(Boolean);
   const materialsPapers=materialsSources.map(source=>EXAMS.find(ex=>ex.id===source.id+'-M')).filter(Boolean);
+  const electronicsPapers=electronicsSources.map(source=>EXAMS.find(ex=>ex.id===source.id+'-X')).filter(Boolean);
   const energyPapers=energySources.map(source=>{
     const sectionExam=EXAMS.find(ex=>ex.id===source.id+'-E');
     const fullExam=EXAMS.find(ex=>ex.id===source.id);
@@ -222,15 +246,16 @@ function home() {
   if(selectedCourse==='dashboard'){
     root.innerHTML=`
       <div class="dashboard-eyebrow"><span class="eyebrow">YOUR WORKSPACE / DASHBOARD</span><span class="dashboard-owner">made by Amir Hamdi</span></div>
-      <section class="dashboard-hero"><div class="dashboard-hero-content"><span class="dash-welcome">WELCOME TO NORMAL ONE</span><h1>Study smarter.<br><em>One course at a time.</em></h1><p>Your exam dashboard for Mathematics 3, Energy Issues, Circuits 1, Thermo &amp; Fluids, and Electrical Materials. Choose a course to see its exams, track your practice, and pick up where you left off.</p><button class="btn primary" type="button" data-open-course="math3">Explore Math 3 <span aria-hidden="true">→</span></button></div><div class="dashboard-hero-art" aria-hidden="true"><span class="art-mark art-mark-one">∂</span><span class="art-mark art-mark-two">∭</span><span class="art-mark art-mark-three">⚡</span></div></section>
-      <div class="dashboard-stats" aria-label="Exam library statistics"><div class="dashboard-stat"><span>AVAILABLE COURSES</span><strong>5</strong><small>Organized study tracks</small></div><div class="dashboard-stat"><span>EXAM PAPERS</span><strong>${BASE_EXAMS.length}</strong><small>Separate digital exams</small></div><div class="dashboard-stat"><span>QUESTIONS</span><strong>${Q.length}</strong><small>Practice at your own pace</small></div><div class="dashboard-stat"><span>COMPLETED PAPERS</span><strong>${completed}</strong><small>Saved in this browser</small></div></div>
-      <div class="dash-section-head"><div><span class="eyebrow">QUICK ACCESS</span><h2>Your courses</h2><p>Choose a course to view its exams and lessons sections.</p></div><span class="dash-section-count">05 COURSES</span></div>
+      <section class="dashboard-hero"><div class="dashboard-hero-content"><span class="dash-welcome">WELCOME TO NORMAL ONE</span><h1>Study smarter.<br><em>One course at a time.</em></h1><p>Your exam dashboard for Mathematics 3, Energy Issues, Circuits 1, Thermo &amp; Fluids, Electrical Materials, and Electronics. Choose a course to see its exams, track your practice, and pick up where you left off.</p><button class="btn primary" type="button" data-open-course="math3">Explore Math 3 <span aria-hidden="true">→</span></button></div><div class="dashboard-hero-art" aria-hidden="true"><span class="art-mark art-mark-one">∂</span><span class="art-mark art-mark-two">∭</span><span class="art-mark art-mark-three">⚡</span></div></section>
+      <div class="dashboard-stats" aria-label="Exam library statistics"><div class="dashboard-stat"><span>AVAILABLE COURSES</span><strong>6</strong><small>Organized study tracks</small></div><div class="dashboard-stat"><span>EXAM PAPERS</span><strong>${BASE_EXAMS.length}</strong><small>Separate digital exams</small></div><div class="dashboard-stat"><span>QUESTIONS</span><strong>${Q.length}</strong><small>Practice at your own pace</small></div><div class="dashboard-stat"><span>COMPLETED PAPERS</span><strong>${completed}</strong><small>Saved in this browser</small></div></div>
+      <div class="dash-section-head"><div><span class="eyebrow">QUICK ACCESS</span><h2>Your courses</h2><p>Choose a course to view its exams and lessons sections.</p></div><span class="dash-section-count">06 COURSES</span></div>
       <div class="dashboard-courses">
         <button type="button" class="dashboard-course-card math" data-open-course="math3"><span class="dashboard-card-icon">∭</span><span class="dashboard-card-heading">01 / MATHEMATICS</span><strong>Math 3</strong><span class="dashboard-card-copy">Differential Equations &amp; Laplace · Several Variables</span><span class="dashboard-card-bottom"><span>${mathSources.length} exams <span class="inline-dot">·</span> ${mathQuestions.length} questions</span><b>Open course →</b></span></button>
         <button type="button" class="dashboard-course-card energy" data-open-course="energy"><span class="dashboard-card-icon">⚡</span><span class="dashboard-card-heading">02 / ENERGY &amp; ENVIRONMENT</span><strong>Energy Issues</strong><span class="dashboard-card-copy">Renewables · Environment · Energy conversion &amp; Power</span><span class="dashboard-card-bottom"><span>${energySources.length} exams <span class="inline-dot">·</span> ${energyQuestions.length} questions</span><b>Open course →</b></span></button>
         <button type="button" class="dashboard-course-card circuits" data-open-course="circuits"><span class="dashboard-card-icon">⌁</span><span class="dashboard-card-heading">03 / CIRCUIT THEORY &amp; ANALYSIS</span><strong>Circuits 1</strong><span class="dashboard-card-copy">DC networks · AC &amp; resonance · Three-phase · Magnetics</span><span class="dashboard-card-bottom"><span>${circuitSources.length} exams <span class="inline-dot">·</span> ${circuitQuestions.length} questions</span><b>Open course →</b></span></button>
         <button type="button" class="dashboard-course-card thermo" data-open-course="thermo"><span class="dashboard-card-icon">♨</span><span class="dashboard-card-heading">04 / THERMODYNAMICS &amp; FLUIDS</span><strong>Thermo &amp; Fluids</strong><span class="dashboard-card-copy">Thermodynamics · Rankine cycles · Hydrostatics · Fluid dynamics</span><span class="dashboard-card-bottom"><span>${thermoSources.length} exams <span class="inline-dot">·</span> ${thermoQuestions.length} questions</span><b>Open course →</b></span></button>
         <button type="button" class="dashboard-course-card materials" data-open-course="materials"><span class="dashboard-card-icon">⬡</span><span class="dashboard-card-heading">05 / ELECTRICAL MATERIALS</span><strong>Electrical Materials</strong><span class="dashboard-card-copy">Conductors · Magnetism · Dielectrics · Semiconductor devices</span><span class="dashboard-card-bottom"><span>${materialsSources.length} exams <span class="inline-dot">·</span> ${materialsQuestions.length} questions</span><b>Open course →</b></span></button>
+        <button type="button" class="dashboard-course-card electronics" data-open-course="electronics"><span class="dashboard-card-icon">◉</span><span class="dashboard-card-heading">06 / SEMICONDUCTOR ELECTRONICS</span><strong>Electronics</strong><span class="dashboard-card-copy">PN junctions · Rectifiers · Zener · BJT · JFET · MOSFET</span><span class="dashboard-card-bottom"><span>${electronicsSources.length} exams <span class="inline-dot">·</span> ${electronicsQuestions.length} questions</span><b>Open course →</b></span></button>
       </div>
       <div class="dashboard-footnote"><span>✦</span><div><strong>Built for exam practice</strong><p>Timed and untimed attempts, saved answers, digital diagrams, and detailed grading and explanations. Choose a course to begin.</p></div></div>`;
   } else if(selectedCourse==='math3'){
@@ -264,6 +289,12 @@ function home() {
       <section class="course-section course-single" aria-labelledby="materials-title"><div class="course-heading"><div><div class="eyebrow">COURSE 05 · ELECTRICAL MATERIALS</div><h2 id="materials-title">Electrical Materials <span class="course-heading-icon">⬡</span></h2><p>Conductors · Carrier transport · Semiconductors · Magnetism · Dielectrics</p></div><span class="course-count">${materialsSources.length} exams · ${materialsQuestions.length} questions</span></div>
       <div class="section-title course-exam-heading"><h3>Electrical Materials exams</h3><span>${materialsPapers.length} papers · ${materialsQuestions.length} questions</span></div>
       <div class="exam-grid">${materialsPapers.map(ex=>courseCard(ex,'digital')).join('')}</div></section>`;
+  } else if(selectedCourse==='electronics') {
+    root.innerHTML=`
+      <div class="course-breadcrumb"><button type="button" data-open-course="dashboard">Dashboard</button><span>›</span><strong>Electronics</strong></div>
+      <section class="course-section course-single" aria-labelledby="electronics-title"><div class="course-heading"><div><div class="eyebrow">COURSE 06 · ELECTRONICS</div><h2 id="electronics-title">Electronics <span class="course-heading-icon">◉</span></h2><p>Diodes &amp; rectifiers · Zener regulators · BJT bias &amp; amplifiers · JFET &amp; MOSFET</p></div><span class="course-count">${electronicsSources.length} exams · ${electronicsQuestions.length} questions</span></div>
+      <div class="section-title course-exam-heading"><h3>Electronics exams</h3><span>${electronicsPapers.length} papers · ${electronicsQuestions.length} questions</span></div>
+      <div class="exam-grid">${electronicsPapers.map(ex=>courseCard(ex,'digital')).join('')}</div></section>`;
   }
   setSidebarActive();
   attach('[data-open-course]',e=>navigateCourse(e.currentTarget.dataset.openCourse));
@@ -480,7 +511,7 @@ function drawEnergyDiagram(kind) {
 function addDigitalDiagram(container,q){
   if(!q.diagram) return;
   const figure=document.createElement('div');figure.className='digital-diagram';
-  figure.innerHTML=q.part===CIRCUIT_PART?(window.NORMALONE_CIRCUIT_DIAGRAMS?.[q.diagram]||'<div class=\"diagramlabel\">Digital circuit diagram unavailable</div>'):q.part===THERMO_PART?(window.NORMALONE_THERMO_DIAGRAMS?.[q.diagram]||'No digital diagram available'):q.part===MATERIALS_PART?(window.NORMALONE_MATERIALS_DIAGRAMS?.[q.diagram]||'Digital materials diagram unavailable'):q.diagram==='polar'?drawPolar():q.diagram==='helix'?drawHelix():q.part===ENERGY_PART?drawEnergyDiagram(q.diagram):drawLectureDiagram(q.diagram);
+  figure.innerHTML=q.part===CIRCUIT_PART?(window.NORMALONE_CIRCUIT_DIAGRAMS?.[q.diagram]||'<div class=\"diagramlabel\">Digital circuit diagram unavailable</div>'):q.part===THERMO_PART?(window.NORMALONE_THERMO_DIAGRAMS?.[q.diagram]||'No digital diagram available'):q.part===MATERIALS_PART?(window.NORMALONE_MATERIALS_DIAGRAMS?.[q.diagram]||'Digital materials diagram unavailable'):q.part===ELECTRONICS_PART?(window.NORMALONE_ELECTRONICS_DIAGRAMS?.[q.diagram]||'Digital electronics diagram unavailable'):q.diagram==='polar'?drawPolar():q.diagram==='helix'?drawHelix():q.part===ENERGY_PART?drawEnergyDiagram(q.diagram):drawLectureDiagram(q.diagram);
   if(figure.childElementCount) container.append(figure);
 }
 
@@ -531,7 +562,7 @@ function renderExam() {
   const answered=p.questions.filter(q=>getMarked(q)!==null).length;
   root.innerHTML=`
     <div class="exam-banner"><div class="crumb"><button id="backHome">← Course exams</button> / ${esc(e.name)}</div><div class="timer-controls"><button id="editTimer" class="btn outline edit-timer" title="Change the remaining time">⚙ Change timer</button><div class="timer" id="timerBox"><div><span class="timer-label">${attempt.deadline==null?'PRACTICE MODE':'TIME LEFT'}</span><span id="clock">${attempt.deadline==null?'UNTIMED':fmtTime(attempt.deadline-Date.now())}</span></div><span>◷</span></div></div></div>
-    <div class="exam-head"><div><div class="eyebrow">${e.partId==='D'?'PART 01 / DIFFERENTIAL EQUATIONS':e.partId==='S'?'PART 02 / SEVERAL VARIABLES':e.partId==='E'?'ENERGY ISSUES / ENVIRONMENT':e.partId==='T'?'THERMODYNAMICS &amp; FLUID MECHANICS':e.partId==='M'?'ELECTRICAL MATERIALS / PROPERTIES':'DIGITAL EXAM / ALL INCLUDED QUESTIONS'}</div><h1>${esc(e.name)}</h1><p>Choose your answers, copy a question, or change your page layout. Your score stays hidden until submission.</p></div><div class="small-tag" id="answeredCounter">${answered} / ${p.questions.length} answered</div></div>
+    <div class="exam-head"><div><div class="eyebrow">${e.partId==='D'?'PART 01 / DIFFERENTIAL EQUATIONS':e.partId==='S'?'PART 02 / SEVERAL VARIABLES':e.partId==='E'?'ENERGY ISSUES / ENVIRONMENT':e.partId==='T'?'THERMODYNAMICS &amp; FLUID MECHANICS':e.partId==='M'?'ELECTRICAL MATERIALS / PROPERTIES':e.partId==='X'?'ELECTRONICS / SEMICONDUCTOR DEVICES':'DIGITAL EXAM / ALL INCLUDED QUESTIONS'}</div><h1>${esc(e.name)}</h1><p>Choose your answers, copy a question, or change your page layout. Your score stays hidden until submission.</p></div><div class="small-tag" id="answeredCounter">${answered} / ${p.questions.length} answered</div></div>
     <div class="progress-outer"><div class="progress-inner" id="progressBar" style="width:${100*answered/p.questions.length}%"></div></div>
     <div class="question-toolbar"><div class="page-size-group"><label for="perPage">Questions per page</label><input id="perPage" type="number" min="1" max="${p.questions.length}" step="1" value="${p.size}" inputmode="numeric" aria-label="Questions per page"><button class="btn outline" id="showAll" type="button">Show all</button></div><span class="toolbar-note">Choose any number from 1 to ${p.questions.length}.</span></div>
     <div class="exam-layout"><div class="questions-area">${pagerHTML(p,'top')}<div id="questionStack" class="question-stack"></div>${pagerHTML(p,'bottom')}</div><aside class="palette"><h3>Question navigator</h3><p>Jump to any question or page</p><div class="palette-grid">${p.questions.map((q,i)=>`<button data-nav="${i}" title="Question ${i+1}" class="palette-num ${getMarked(q)!==null?'answered':''} ${i>=p.first&&i<p.last?'in-page':''} ${i===atIndex?'active':''}">${i+1}</button>`).join('')}</div><div class="legend"><span><b class="l-green"></b> Answered</span><span><b></b> Empty</span><span><b class="l-violet"></b> Current page</span></div><button id="submitExam" class="btn primary submit-btn">Submit exam →</button><p class="tip">Selections are saved locally. Countdown continues if you leave the tab. A no-limit practice session stays open until you submit.</p></aside></div>`;
@@ -566,7 +597,7 @@ function renderResult() {
   const qs=attempt.order.map(id=>Q.find(q=>q.id===id)).filter(Boolean),total=qs.length;
   const correct=qs.filter(q=>getMarked(q)===q.answer).length,blank=qs.filter(q=>getMarked(q)===null).length,wrong=total-correct-blank,pct=Math.round(correct/total*100);
   const e=EXAMS.find(x=>x.id===attempt.exam),elapsed=Math.max(0,attempt.submitted.at-attempt.createdAt);
-  root.innerHTML=`<div class="exam-banner"><div class="crumb"><button id="backHome">← Course exams</button> / Exam results</div><span class="small-tag">Completed in ${fmtTime(elapsed)}</span></div><div class="eyebrow">YOUR ${e.partId==='D'?'DIFFERENTIAL':e.partId==='S'?'SEVERAL':e.partId==='E'?'ENERGY':e.partId==='C'?'CIRCUITS':e.partId==='T'?'THERMO':e.partId==='M'?'MATERIALS':'DIGITAL'} EXAM REPORT</div><div class="score-hero"><div class="score-ring" style="--p:${pct}%"><div class="score-number">${pct}%<small>FINAL SCORE</small></div></div><div class="result-info"><h1>${esc(e.name)}</h1><p>${attempt.submitted.auto?'Time expired — the exam was submitted automatically.':'You submitted your exam.'} Answers are checked using the digital grading key, not handwritten markings.</p><div class="stat-row"><div class="stat good"><b>${correct}</b>Correct</div><div class="stat bad"><b>${wrong}</b>Wrong</div><div class="stat"><b>${blank}</b>Unanswered</div><div class="stat"><b>${total}</b>Total</div></div></div></div><div class="result-actions"><button class="btn secondary" id="backDash">← Course exams</button><button class="btn primary" id="tryAgain">Start fresh attempt ↻</button></div><div class="section-title"><h2>Answer review</h2><span>Every answer includes its reasoning</span></div><div class="filterrow">${[['all','All'],['correct','Correct'],['wrong','Wrong'],['empty','Unanswered']].map(([v,label])=>`<button class="filter ${reviewFilter===v?'active':''}" data-filter="${v}">${label}</button>`).join('')}</div><div id="reviewGrid" class="review-grid"></div>`;
+  root.innerHTML=`<div class="exam-banner"><div class="crumb"><button id="backHome">← Course exams</button> / Exam results</div><span class="small-tag">Completed in ${fmtTime(elapsed)}</span></div><div class="eyebrow">YOUR ${e.partId==='D'?'DIFFERENTIAL':e.partId==='S'?'SEVERAL':e.partId==='E'?'ENERGY':e.partId==='C'?'CIRCUITS':e.partId==='T'?'THERMO':e.partId==='M'?'MATERIALS':e.partId==='X'?'ELECTRONICS':'DIGITAL'} EXAM REPORT</div><div class="score-hero"><div class="score-ring" style="--p:${pct}%"><div class="score-number">${pct}%<small>FINAL SCORE</small></div></div><div class="result-info"><h1>${esc(e.name)}</h1><p>${attempt.submitted.auto?'Time expired — the exam was submitted automatically.':'You submitted your exam.'} Answers are checked using the digital grading key, not handwritten markings.</p><div class="stat-row"><div class="stat good"><b>${correct}</b>Correct</div><div class="stat bad"><b>${wrong}</b>Wrong</div><div class="stat"><b>${blank}</b>Unanswered</div><div class="stat"><b>${total}</b>Total</div></div></div></div><div class="result-actions"><button class="btn secondary" id="backDash">← Course exams</button><button class="btn primary" id="tryAgain">Start fresh attempt ↻</button></div><div class="section-title"><h2>Answer review</h2><span>Every answer includes its reasoning</span></div><div class="filterrow">${[['all','All'],['correct','Correct'],['wrong','Wrong'],['empty','Unanswered']].map(([v,label])=>`<button class="filter ${reviewFilter===v?'active':''}" data-filter="${v}">${label}</button>`).join('')}</div><div id="reviewGrid" class="review-grid"></div>`;
   $('#backHome').onclick=$('#backDash').onclick=goHome;
   $('#tryAgain').onclick=()=>showDialog('Start a new attempt?','Your previous result for this paper will be replaced, and you can set a new timer.',()=>openTimerSettings(currentExam,'new'),'Choose timer');
   attach('[data-filter]',ev=>{reviewFilter=ev.currentTarget.dataset.filter;renderResult();saveRoute(true);});

@@ -16,14 +16,15 @@ const BASE_EXAMS = [
   {id:'ELE2024',name:'Math 3 كهربا 2024.pdf',tag:'2024 / ELECTRICAL / BOTH PARTS',symbol:'24',desc:'January 2024 Electrical exam with both sections digitized.',theme:'purple'},
   {id:'HAMED2024',name:'final several solved by Hamed Elnwasani.pdf',tag:'2024 / CSED / WRITTEN RESPONSE',symbol:'24',desc:'Eight original written-response tasks converted to four-choice digital practice; the original was not a multiple-choice paper.',theme:'lime'},
   {id:'SEHAMCOM2025',name:'Communications · 2025 Final -Prof. Seham',tag:'2025 / COMMUNICATIONS / PROF. SEHAM',symbol:'25',desc:'13 digital questions from Questions 3 and 4. Written-response problems adapted to multiple-choice, including digitally redrawn polar and helix diagrams.',theme:'purple'},
-  {id:'SEHAMELE2026',name:'Electrical Engineering · Model 1 (2026) -Prof. Seham',tag:'2026 / ELECTRICAL / PROF. SEHAM',symbol:'26',desc:'20 digital questions from the Several Variables section of the 2026 Model 1 exam.',theme:'lime'}
+  {id:'SEHAMELE2026',name:'Electrical Engineering · Model 1 (2026) -Prof. Seham',tag:'2026 / ELECTRICAL / PROF. SEHAM',symbol:'26',desc:'20 digital questions from the Several Variables section of the 2026 Model 1 exam.',theme:'lime'},
+  {id:'SEHAMEXAMPLES',name:'Examples-several-Prof. Seham',tag:'SEVERAL / LECTURE EXAMPLES / PROF. SEHAM',symbol:'∭',desc:'46 numbered lecture examples expanded into 64 digital MCQs, with all subparts and independently checked solutions.',theme:'purple'}
 ];
 const PARTS = [
   {id:'D',number:'01',label:'Differential Equations',short:'Differential',part:'Differential Equations & Laplace',summary:'ODEs, solution methods, Laplace transforms and applications.',icon:'∂',theme:'lime'},
   {id:'S',number:'02',label:'Several Variables',short:'Several',part:'Several Variables',summary:'Multivariable calculus, integrals and vector calculus.',icon:'∭',theme:'purple'},
-  {id:'F',number:'03',label:'All Exams',short:'All',part:null,summary:'All archived exams and both Prof. Seham interactive exams.',icon:'Σ',theme:'blue'}
+  {id:'F',number:'03',label:'All Exams',short:'All',part:null,summary:'All archived exams and Prof. Seham examples.',icon:'Σ',theme:'blue'}
 ];
-// All eleven exam sources have separate attempts. A model may contain the
+// All twelve exam sources have separate attempts. A model may contain the
 // same mathematics as another model while still retaining its own exam entry.
 const EXAMS = BASE_EXAMS.flatMap(paper => PARTS.filter(part =>
   part.id==='F' || Q.some(q => q.exam===paper.id && q.part===part.part)
@@ -247,10 +248,89 @@ const circle=path(t=>3*Math.sin(t),0,Math.PI),cardioid=path(t=>1+Math.sin(t),0,2
 return `<svg class="diagram" viewBox="0 0 440 298" width="440" height="298" role="img" aria-label="Digitally redrawn polar curves with shaded area between the upper circle and cardioid"><line x1="20" y1="178" x2="415" y2="178" stroke="#96a9bb"/><line x1="220" y1="10" x2="220" y2="282" stroke="#96a9bb"/><path d="${shade}" fill="#f1c044" fill-opacity=".52"/><path d="${circle}" fill="none" stroke="#1574c8" stroke-width="2.5"/><path d="${cardioid}" fill="none" stroke="#d45757" stroke-width="2.5"/><text x="245" y="25" fill="currentColor" font-size="12">circle: r = 3 sin θ</text><text x="245" y="44" fill="currentColor" font-size="12">cardioid: r = 1 + sin θ</text><text x="409" y="196" fill="currentColor" font-size="12">x</text><text x="228" y="15" fill="currentColor" font-size="12">y</text></svg><div class="diagramlabel">Digitally redrawn diagram of the shaded region (not an exam screenshot).</div>`;}
 function drawHelix(){const pts=[];const ax=(x,y,z)=>[225+x*62+y*33,253-y*29-z*12+x*8];for(let i=0;i<=280;i++){let t=3*Math.PI*i/280;pts.push(ax(Math.cos(t),Math.sin(t),t));}let d=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(2)+' '+p[1].toFixed(2)).join(' ');return `<svg class="diagram" viewBox="0 0 440 310" width="440" height="310" role="img" aria-label="Digitally generated 3D projection of the helix r(t)=(cos t, sin t, t)"><path d="M225 278 L225 25" stroke="#9eb0c0" stroke-width="1.5" stroke-dasharray="5 5"/><path d="M75 278 L375 278" stroke="#9eb0c0" stroke-width="1.5"/><path d="${d}" stroke="#d45f65" stroke-width="3.5" fill="none" stroke-linecap="round"/><text x="236" y="22" font-size="12" fill="currentColor">z</text><text x="377" y="278" font-size="12" fill="currentColor">x</text><text x="235" y="296" font-size="12" fill="currentColor">r(t) = (cos t, sin t, t)</text></svg><div class="diagramlabel">Digital parametric helix illustration.</div>`;}
 
+// Vector-only illustrations for the Prof. Seham lecture examples.
+// Every curve is generated from coordinates; no PDF scans, canvas bitmaps or images.
+function drawLectureDiagram(kind){
+  const W=440,H=300;
+  const color='#4e86cf', red='#d35b6b',green='#6d9b32',axis='#9cadbc';
+  const text=(x,y,s,anchor='start')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="13" fill="currentColor">${s}</text>`;
+  const axes=(cx=220,cy=163)=>`<path d="M24 ${cy} H416 M${cx} 24 V278" stroke="${axis}" stroke-width="1.35"/><path d="M408 ${cy-4}l8 4 -8 4 M${cx-4} 32l4 -8 4 8" fill="none" stroke="${axis}"/>${text(417,cy+16,'x')}${text(cx+12,21,'y')}`;
+  const path=(fn,a,b,N=200)=>Array.from({length:N+1},(_,i)=>{const p=fn(a+(b-a)*i/N);return `${i?'L':'M'}${p[0].toFixed(2)} ${p[1].toFixed(2)}`;}).join(' ');
+  const circle=(x,y,r,stroke=color)=>`<circle cx="${x}" cy="${y}" r="${r}" stroke="${stroke}" stroke-width="2.4" fill="none"/>`;
+  let content='',label='Vector diagram (digitally drawn, not a screenshot).';
+  if(kind==='levels'||kind==='hemilevels'){
+    content=axes();
+    const radii=kind==='levels'?[0,43,80,111]:[113,88,53,0];
+    const labels=kind==='levels'?['c = 0','c = 1','c = 4','c = 9']:['z = 0','z = 1','z = 2','z = 3'];
+    radii.forEach((r,i)=>{content+=r===0?`<circle cx="220" cy="163" r="4" fill="${red}"/>`:circle(220,163,r,i%2?color:green);
+      content+=text(230+r/1.5,155-r/1.5,labels[i]);});
+    label=kind==='levels'?'Concentric level curves of z = x² + y².':'Concentric level curves on the upper hemisphere z = √(9 − x² − y²).';
+  } else if(kind==='circle'){
+    content=axes()+circle(220,163,110)+`<circle cx="220" cy="53" r="5" fill="${red}"/><circle cx="220" cy="273" r="5" fill="${red}"/><circle cx="110" cy="163" r="5" fill="${green}"/><circle cx="330" cy="163" r="5" fill="${green}"/>`+text(237,50,'maximum')+text(339,181,'minimum');
+    label='Unit circle: maxima at (0, ±1), minima at (±1, 0).';
+  } else if(kind==='rose'){
+    const xy=t=>{let r=108*Math.cos(2*t);return [220+r*Math.cos(t),158-r*Math.sin(t)];};
+    content=axes(220,158)+`<path d="${path(xy,0,Math.PI*2,500)}" fill="#8b74dc22" stroke="${red}" stroke-width="3"/>`+text(22,285,'r = cos(2θ)');
+    label='Four-petal rose r = cos(2θ).';
+  } else if(kind==='polar_common_example'){
+    const C=148,Y=162,S=68;
+    const xy=(r,t)=>[C+S*r*Math.cos(t),Y-S*r*Math.sin(t)];
+    const cardio=t=>xy(1+Math.cos(t),t), circ=t=>xy(3*Math.cos(t),t);
+    const common=t=>xy(Math.min(3*Math.cos(t),1+Math.cos(t)),t);
+    content=axes(C,Y)+`<path d="${path(common,-Math.PI/2,Math.PI/2,250)} Z" fill="#92bf514d" stroke="none"/>`+
+      `<path d="${path(cardio,0,2*Math.PI,340)}" fill="none" stroke="${red}" stroke-width="2.8"/>`+
+      `<path d="${path(circ,-Math.PI/2,Math.PI/2,240)}" fill="none" stroke="${color}" stroke-width="2.8"/>`+
+      text(210,48,'r = 3 cos θ')+text(210,67,'r = 1 + cos θ');
+    label='Cardioid (red), circle (blue) and common interior (shaded).';
+  } else if(kind==='parabola_line'){
+    const map=(x,y)=>[51+(x+4)*66,253-(y+12)*12];
+    const parab=x=>map(x,4-x*x),line=x=>map(x,3*x);
+    content=`<path d="M22 253 H417" stroke="${axis}"/><path d="${path(parab,-4,1)} ${path(line,1,-4).replace('M','L')} Z" fill="#7daa4d50"/>`+
+      `<path d="${path(parab,-4,1)}" fill="none" stroke="${red}" stroke-width="2.8"/>`+
+      `<path d="${path(line,-4,1)}" fill="none" stroke="${color}" stroke-width="2.8"/>`+
+      text(75,45,'y = 4 − x²')+text(276,247,'y = 3x')+text(55,278,'(−4, −12)')+text(338,138,'(1, 3)');
+    label='Region between the parabola and the straight line, x from −4 to 1.';
+  } else if(kind==='semidisk'){
+    content=axes()+`<path d="M100 163 A120 120 0 0 1 340 163 L100 163 Z" fill="#8ebf5044" stroke="${color}" stroke-width="2.6"/>`+text(90,184,'(−2, 0)')+text(334,184,'(2, 0)')+text(232,88,'upper half-disk');
+    label='Counterclockwise upper half-disk bounded by semicircle and diameter.';
+  } else if(kind==='parallelogram'){
+    const p=(x,y)=>[60+125*x,256-94*y],coords=[[0,0],[1,2],[2,2],[1,0]];
+    content=`<path d="M55 256 H412 M60 262 V20" stroke="${axis}"/>`+
+      `<polygon points="${coords.map(v=>p(...v).join(',')).join(' ')}" stroke="${color}" fill="#8ab47d42" stroke-width="2.8"/>`+
+      coords.map(v=>text(p(...v)[0],p(...v)[1]-9,`(${v[0]},${v[1]})`)).join('');
+    label='Parallelogram with the four supplied vertices.';
+  } else if(kind==='triangle'||kind==='triangle_plane'||kind==='triangle_density'){
+    const coords=kind==='triangle_density'?[[0,0],[1,0],[1,2]]:kind==='triangle_plane'?[[0,0],[4,0],[0,2]]:[[0,0],[4,0],[0,4]];
+    const xmax=kind==='triangle_density'?1:4,ymax=kind==='triangle_plane'||kind==='triangle_density'?2:4;
+    const xy=([x,y])=>[65+x*315/xmax,254-y*195/ymax];
+    content=`<path d="M54 254 H418 M65 268 V20" stroke="${axis}"/>`+
+      `<polygon points="${coords.map(c=>xy(c).join(',')).join(' ')}" fill="#96bc5745" stroke="${color}" stroke-width="2.8"/>`+
+      coords.map(c=>{let [xx,yy]=xy(c);return text(xx+6,yy-8,`(${c[0]},${c[1]})`);}).join('');
+    label=kind==='triangle_density'?'Triangular plate: y = 0, x = 1, y = 2x.':kind==='triangle_plane'?'Projection of the plane: x + 2y ≤ 4.':'Triangle: x = 0, y = 0, x + y = 4.';
+  } else if(kind==='sphere_cone'||kind==='cone_lid'){
+    // r-z cross-section; for sphere use circle centered (0,0.5) radius 0.5.
+    const cx=220,base=255,S=205;
+    const X=r=>cx+S*r,Z=z=>base-S*z;
+    content=`<path d="M50 ${base} H393 M${cx} 275 V20" stroke="${axis}"/>`+text(397,base+15,'r')+text(cx+9,21,'z');
+    if(kind==='sphere_cone'){
+      content+=`<circle cx="${cx}" cy="${Z(.5)}" r="${S*.5}" stroke="${color}" stroke-width="2.8" fill="#8fb5ec33"/>`+
+        `<path d="M${X(-.5)} ${Z(.5)} L${cx} ${base} L${X(.5)} ${Z(.5)}" stroke="${red}" stroke-width="2.8" fill="none"/>`+
+        text(233,49,'ρ = cos φ')+text(281,204,'z = |r|');
+      label='Meridional cross-section of sphere ρ = cos φ and cone φ = π/4.';
+    } else {
+      content+=`<polygon points="${X(-1)},${Z(1)} ${X(1)},${Z(1)} ${cx},${base}" fill="#9cbb6950" stroke="${red}" stroke-width="2.6"/>`+
+        text(227,47,'z = 1')+text(242,190,'z = |r|');
+      label='Cross-section of cone capped by plane z = 1.';
+    }
+  }
+  if(!content) return '';
+  return `<svg class="diagram" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${label}">${content}</svg><div class="diagramlabel">${label}</div>`;
+}
+
 function addDigitalDiagram(container,q){
   if(!q.diagram) return;
   const figure=document.createElement('div');figure.className='digital-diagram';
-  figure.innerHTML=q.diagram==='polar'?drawPolar():q.diagram==='helix'?drawHelix():'';
+  figure.innerHTML=q.diagram==='polar'?drawPolar():q.diagram==='helix'?drawHelix():drawLectureDiagram(q.diagram);
   if(figure.childElementCount) container.append(figure);
 }
 

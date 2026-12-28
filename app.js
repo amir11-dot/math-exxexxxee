@@ -58,6 +58,16 @@ const BASE_EXAMS = [
   {"id":"ELX_MTE25","name":"Final MTE 2025.pdf","tag":"ELECTRONICS / 2025 / MTE / FINAL","symbol":"25","desc":"MTE / FINAL · 17 digital four-option MCQs. Calculations and diagrams recreated; answers checked against supplied worked models where available.","theme":"lime"},
   {"id":"ELX_MTE26","name":"Final MTE 2026.pdf","tag":"ELECTRONICS / 2026 / MTE / FINAL","symbol":"26","desc":"MTE / FINAL · 24 digital four-option MCQs. Calculations and diagrams recreated; answers checked against supplied worked models where available.","theme":"purple"}
 ];
+// Display papers newest-to-oldest in every course and Math 3 filter.
+// Read the tagged exam year rather than relying on insertion order or ID;
+// for academic-year ranges (e.g. 2022–2023) use their final year.
+// Undated lecture examples remain available at the end of their list.
+function examYear(paper) {
+  const years = String(paper.tag || paper.name || '').match(/\b(?:19|20)\d{2}\b/g);
+  return years ? Math.max(...years.map(Number)) : 0;
+}
+BASE_EXAMS.sort((a, b) => examYear(b) - examYear(a));
+
 const PARTS = [
   {id:'D',number:'01',label:'Differential Equations',short:'Differential',part:'Differential Equations & Laplace',summary:'ODEs, solution methods, Laplace transforms and applications.',icon:'∂',theme:'lime'},
   {id:'S',number:'02',label:'Several Variables',short:'Several',part:'Several Variables',summary:'Multivariable calculus, integrals and vector calculus.',icon:'∭',theme:'purple'},

@@ -18,6 +18,7 @@ const BASE_EXAMS = [
   {id:'SEHAMCOM2025',name:'Communications · 2025 Final -Prof. Seham',tag:'2025 / COMMUNICATIONS / PROF. SEHAM',symbol:'25',desc:'13 digital questions from Questions 3 and 4. Written-response problems adapted to multiple-choice, including digitally redrawn polar and helix diagrams.',theme:'purple'},
   {id:'SEHAMELE2026',name:'Electrical Engineering · Model 1 (2026) -Prof. Seham',tag:'2026 / ELECTRICAL / PROF. SEHAM',symbol:'26',desc:'20 digital questions from the Several Variables section of the 2026 Model 1 exam.',theme:'lime'},
   {id:'SEHAMEXAMPLES',name:'Examples-several-Prof. Seham',tag:'SEVERAL / LECTURE EXAMPLES / PROF. SEHAM',symbol:'∭',desc:'46 numbered lecture examples expanded into 64 digital MCQs, with all subparts and independently checked solutions.',theme:'purple'},
+  {id:'ENERGYMID26M2',name:'Mid-term Nov 2026 — Model 2 (MUR235)',tag:'ENERGY ISSUES / 2026 / MID-TERM / MODEL 2',symbol:'26',desc:'Mansoura University · 11 Nov 2026 · 25 original MCQs · 30-minute paper. Answer key independently checked; handwritten markings corrected where needed.',theme:'lime'},
   {id:'ENERGY2022',name:'Final 2022 -STF- 01.pdf',tag:'ENERGY ISSUES / 2022 / MODEL ANSWERS',symbol:'22',desc:'50 independently reconstructed MCQs; provided highlighted model key checked against physics and formulas.',theme:'lime'},
   {id:'ENERGY2023',name:'Final 2023.pdf',tag:'ENERGY ISSUES / 2023 / MODEL 1',symbol:'23',desc:'40 digitally rewritten questions including power, PV and hydropower diagrams reconstructed as SVG.',theme:'purple'},
   {id:'ENERGY2024',name:'امتحان القضايا 2024 د. مجدي.pdf',tag:'ENERGY ISSUES / 2024 / MODEL 1',symbol:'24',desc:'50 typed questions with a vector-rendered grid-connected PV system diagram.',theme:'lime'},
@@ -340,7 +341,7 @@ function tickTimer() {
 
 function timerPref(exam) {
   try { const val=JSON.parse(localStorage.getItem(TIMER_KEY+exam)); if(val && (val.durationMs===null || Number.isFinite(val.durationMs))) return val.durationMs; } catch {}
-  return DEFAULT_DURATION;
+  return exam && String(exam).startsWith('ENERGYMID26M2') ? 30 * 60 * 1000 : DEFAULT_DURATION;
 }
 function openTimerSettings(exam,mode) {
   timerContext={exam,mode};

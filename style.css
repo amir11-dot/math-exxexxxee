@@ -331,3 +331,44 @@
 .dashboard-course-card.electronics { --dashboard-course-accent: #7d64bb; }
 .dashboard-course-card.electronics .dashboard-card-icon { color: #7653a7; }
 .electronics-svg { width:100%; height:auto; display:block; max-width:700px; margin:auto; }
+
+
+/* Persistent exam countdown. Sticks to the viewport while questions scroll,
+   and participates in layout so it never floats over the answer options. */
+.exam-banner--sticky {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  padding: 10px 14px;
+  margin: -10px -14px 24px;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--surface);
+  box-shadow: 0 8px 24px rgba(10, 20, 35, .12);
+}
+.exam-banner--sticky .crumb {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.exam-banner--sticky .timer-controls { flex-shrink: 0; flex-wrap: nowrap; }
+.exam-banner--sticky .timer { padding: 8px 12px; font-size: 20px; }
+.exam-banner--sticky .timer-label { letter-spacing: 1.1px; }
+.exam-banner--sticky .edit-timer { padding: 10px 12px; }
+.question-card { scroll-margin-top: 90px; }
+@media (max-width: 700px) {
+  .exam-banner--sticky { flex-wrap: nowrap; align-items: center; gap: 6px; margin: -10px 0 18px; padding: 8px 10px; }
+  .exam-banner--sticky .exam-banner-examname { display: none; }
+  .exam-banner--sticky .crumb { font-size: 11px; overflow: visible; }
+  .exam-banner--sticky .timer-controls { gap: 6px; width: auto; justify-content: flex-end; }
+  .exam-banner--sticky .edit-timer { padding: 8px 9px; font-size: 10px; }
+  .exam-banner--sticky .timer { font-size: 17px; padding: 7px 9px; gap: 6px; }
+  .exam-banner--sticky .timer-label { font-size: 8px; }
+}
+@media (max-width: 370px) {
+  .exam-banner--sticky .timer { font-size: 15px; padding: 7px; }
+  .exam-banner--sticky .edit-timer { font-size: 9px; padding: 7px; }
+  .exam-banner--sticky .crumb { font-size: 10px; }
+}
